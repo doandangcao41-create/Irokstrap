@@ -61,6 +61,7 @@
             padding: 15px 34px;
             border-radius: 14px;
             transition: 0.2s;
+            cursor: pointer;
         }
         .btn-download:hover { background: var(--accent-hover); transform: translateY(-2px); }
         .meta-info {
@@ -118,17 +119,17 @@
         <p class="subtitle">Trình khởi chạy và tối ưu hóa Roblox siêu nhẹ. Tối đa hóa FPS, giảm độ trễ và tinh chỉnh FastFlags chỉ với một cú nhấp chuột.</p>
 
         <div class="download-box">
-            <a id="downloadBtn" href="https://github.com" class="btn-download">
+            <a href="https://github.com" download="irokstrap.exe" class="btn-download">
                 ⬇ Tải xuống Irokstrap.exe
             </a>
             <div class="meta-info">
-                <span id="versionTag">Phiên bản: v1.0.0</span>
+                <span>Phiên bản: v1.0.0</span>
                 <span>•</span>
                 <span>Hệ điều hành: Windows 10/11 (x64)</span>
                 <span>•</span>
-                <span id="downloadCount">Lượt tải: Đang cập nhật...</span>
+                <span>Dung lượng: 263 KB</span>
             </div>
-            <div class="sha-box" id="shaText">
+            <div class="sha-box">
                 SHA-256: d92afdf0235914f25f8c14182bd90fde591dc6fb4dd72d1a1e4fc45055e8823e
             </div>
         </div>
@@ -154,26 +155,5 @@
 
         <footer>Signed by Irokstrap Official • Powered by GitHub Releases</footer>
     </div>
-
-    <script>
-        async function fetchLatestRelease() {
-            try {
-                const res = await fetch('https://github.com');
-                const data = await res.json();
-                if (data.tag_name) {
-                    document.getElementById('versionTag').textContent = 'Phiên bản: ' + data.tag_name;
-                }
-                const exeAsset = data.assets?.find(a => a.name === 'irokstrap.exe');
-                if (exeAsset) {
-                    document.getElementById('downloadBtn').href = exeAsset.browser_download_url;
-                    document.getElementById('downloadCount').textContent = 'Lượt tải: ' + exeAsset.download_count;
-                    if (exeAsset.digest) {
-                        document.getElementById('shaText').textContent = 'SHA-256: ' + exeAsset.digest.replace('sha256:', '');
-                    }
-                }
-            } catch (e) { console.log('Sử dụng liên kết dự phòng'); }
-        }
-        fetchLatestRelease();
-    </script>
 </body>
 </html>
