@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.pfx
+*.snk
+*.user
+SHA256.txt
